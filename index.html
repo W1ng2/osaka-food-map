@@ -143,7 +143,7 @@ function clamp(v){return Math.max(0,Math.min(1,v))}
 function dist(p){ if(!me) return Infinity; const R=6371,r=Math.PI/180,dLa=(p.lat-me[0])*r,dLo=(p.lng-me[1])*r;
   const a=Math.sin(dLa/2)**2+Math.cos(me[0]*r)*Math.cos(p.lat*r)*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(a)); }
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const pic = (p,cls="") => p.img ? `<img src="art/${p.img}.webp" alt="${esc(p.signature)}" loading="lazy" decoding="async">` : ICON[p.cat];
+const pic = (p,cls="") => p.img ? `<img src="art/${p.img}.webp" alt="${esc(p.signature)}" decoding="async">` : ICON[p.cat];
 DATA.forEach((p,i)=>{p.id=i; p.s=score(p);});
 upd.textContent = UPDATED.replaceAll("-",".");
 
